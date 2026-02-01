@@ -19,6 +19,8 @@ I architected an event-driven automation pipeline using Python micro-services. T
 
 ## Architecture & Key Implementations
 
+![Onboarding Architecture Diagram](https://github.com/John-Swindell/jswindell.dev/blob/main/static/images/projects/tekly-onboarding-diagram.png)
+
 ### 1. Orchestration & State Management (`automation_scheduler.py`)
 * **Event-Driven Architecture:** A resilient Python controller manages sequential jobs for high-volume processing.
 * **One-Way Ratchet:** The ETL layer implements strict logic to manage lifecycle states (`Queued` → `Sent` → `Signed` → `Onboarding`). This ensures **idempotency**, preventing automated imports from overwriting manual progress (e.g., an import cannot revert a "Signed" candidate back to "Applied").
